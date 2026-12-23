@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Trama 350: las 83 colorways de la Yeezy 350 en 3D</title>
+  <meta name="description" content="Archivo no oficial con las 83 colorways de la Yeezy 350, de 2015 a 2024. Una zapatilla 3D que se vuelve a tejer en cada par." />
+  <meta name="theme-color" content="#b9b4a8" />
+  <meta property="og:title" content="Trama 350: las 83 colorways de la Yeezy 350 en 3D" />
+  <meta property="og:description" content="Archivo no oficial. Una zapatilla 3D que se vuelve a tejer en cada par, de 2015 a 2024." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="./icono.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="./assets/index-qS7RE9XQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BwRnxgDT.css">
+</head>
+<body>
+  <a class="saltar" href="#pares">Saltar a los 83 pares</a>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <img id="respaldo" alt="" hidden />
+
+  <header class="barra">
+    <a class="marca" href="#inicio">Trama 350</a>
+    <nav aria-label="Secciones">
+      <a href="#despiece">Despiece</a>
+      <a href="#anos">Años</a>
+      <a href="#pares">Pares</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="inicio">
+      <h1>Todas las Yeezy 350, tejidas una a una</h1>
+      <div class="inicio-pie">
+        <p>Son 83 colorways, de la Turtle Dove de 2015 a la Steel Grey de 2024. Baja y la zapatilla se vuelve a tejer en cada una.</p>
+        <div class="acciones">
+          <a class="boton" href="#pares">Ver los 83 pares</a>
+          <button class="boton hueco" id="otra" type="button">Tejer otra</button>
+        </div>
+      </div>
+      <p class="ahora" aria-live="off"><span id="ahora-nombre"></span> <span id="ahora-fecha"></span></p>
+    </section>
+
+    <section id="despiece" class="despiece">
+      <div class="fijo">
+        <div class="despiece-texto">
+          <h2>Qué cambia de un par a otro</h2>
+          <ol id="piezas">
+            <li data-pieza="tejido"><h3>Tejido</h3><p>El hilo de fondo y su dibujo. Puede ser liso, cebra, malla, veteado o marmolado.</p></li>
+            <li data-pieza="franja"><h3>Franja</h3><p>La banda del lateral. En Beluga grita en naranja; en Static casi desaparece.</p></li>
+            <li data-pieza="cordones"><h3>Cordones</h3><p>Suelen seguir al tejido, a veces un tono más oscuro.</p></li>
+            <li data-pieza="tirador"><h3>Tirador</h3><p>La cinta del talón. Es donde aparece el acento, como el rojo de Tail Light.</p></li>
+            <li data-pieza="suela"><h3>Suela</h3><p>Goma translúcida alrededor de la espuma: hueso, caramelo, humo o negro.</p></li>
+          </ol>
+        </div>
+        <svg id="lineas" aria-hidden="true"></svg>
+        <div id="etiquetas" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="anos" class="anos">
+      <h2>Año por año</h2>
+      <div id="lista"></div>
+      <aside id="ficha" class="ficha" aria-live="polite"></aside>
+    </section>
+
+    <section id="pares" class="pares">
+      <div class="pares-cabeza">
+        <h2>Los 83 pares</h2>
+        <div class="filtros">
+          <label class="busca">Buscar por nombre, código o año
+            <input id="busca" type="search" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="grupo" role="group" aria-label="Versión" id="f-version"></div>
+          <div class="grupo" role="group" aria-label="Tono" id="f-tono"></div>
+        </div>
+        <p id="cuenta" role="status"></p>
+      </div>
+      <ul id="pared"></ul>
+      <p id="vacio" hidden>Ningún par coincide. <button type="button" class="enlace" id="limpiar">Quitar los filtros</button></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Trama 350 es un proyecto de aficionado, sin relación con adidas ni con Yeezy.</strong> Los nombres y las marcas son de sus dueños. La zapatilla 3D es un modelo propio: enseña los colores de cada par, no su forma ni su dibujo exactos.</p>
+    <p>Cada colorway cuenta una vez, en su primer lanzamiento en talla de adulto. Las versiones reflectivas van aparte; las reediciones, no. Algunas fechas cambian según el país. Datos contrastados con <a href="https://houseofheat.co/yeezy/every-adidas-yeezy-sneaker-ever-released">House of Heat</a>, <a href="https://www.sneakerfiles.com/sneakers/adidas-yeezy-boost-350-v2/">Sneaker Files</a>, <a href="https://sneakernews.com/adidas-yeezy-release-dates/">Sneaker News</a> y <a href="https://justfreshkicks.com/adidas-yeezy-release-dates/">JustFreshKicks</a>.</p>
+  </footer>
+
+  <dialog id="visor" aria-labelledby="visor-nombre">
+    <div class="visor-suelo" id="arrastra"></div>
+    <button type="button" class="boton hueco cerrar" id="cerrar">Cerrar</button>
+    <div class="visor-datos">
+      <h2 id="visor-nombre"></h2>
+      <div id="visor-ficha"></div>
+    </div>
+    <div class="visor-paso">
+      <button type="button" class="boton hueco" id="previo">Anterior</button>
+      <button type="button" class="boton hueco" id="proximo">Siguiente</button>
+    </div>
+    <p class="visor-pista">Arrastra para girarla</p>
+  </dialog>
+
+  <noscript><p class="sinjs">Esta página necesita JavaScript para mostrar los pares.</p></noscript>
+</body>
+</html>
